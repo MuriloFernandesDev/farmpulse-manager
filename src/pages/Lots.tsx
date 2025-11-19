@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Calendar, Users, TrendingUp } from "lucide-react";
+import { LotDialog } from "@/components/LotDialog";
 
 interface Lot {
   id: string;
@@ -58,6 +60,23 @@ const mockLots: Lot[] = [
 ];
 
 export default function Lots() {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [lots, setLots] = useState<Lot[]>(mockLots);
+
+  const handleAddLot = (data: any) => {
+    const today = new Date();
+    const startDate = new Date(data.startDate);
+    const days = Math.floor((today.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24));
+
+    const newLot: Lot = {
+      id: String(lots.length + 1),
+      ...data,
+      days: days > 0 ? days : 0,
+      status: "ativo" as const,
+    };
+    setLots([...lots, newLot]);
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -67,14 +86,20 @@ export default function Lots() {
             Gerencie os lotes de animais da fazenda
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={() => setIsDialogOpen(true)}>
           <Plus className="h-4 w-4" />
           Novo Lote
         </Button>
       </div>
 
+      <LotDialog
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        onSubmit={handleAddLot}
+      />
+
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {mockLots.map((lot) => (
+        {lots.map((lot) => (
           <Card key={lot.id} className="transition-shadow hover:shadow-md">
             <CardHeader>
               <div className="flex items-start justify-between">
@@ -136,20 +161,20 @@ export default function Lots() {
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Lotes Ativos</p>
               <p className="text-2xl font-bold text-primary">
-                {mockLots.filter((l) => l.status === "ativo").length}
+                {lots.filter((l) => l.status === "ativo").length}
               </p>
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Total de Animais</p>
               <p className="text-2xl font-bold">
-                {mockLots.reduce((acc, l) => acc + l.animals, 0)}
+                {lots.reduce((acc, l) => acc + l.animals, 0)}
               </p>
             </div>
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Peso Médio Geral</p>
               <p className="text-2xl font-bold">
                 {Math.round(
-                  mockLots.reduce((acc, l) => acc + l.avgWeight, 0) / mockLots.length
+                  lots.reduce((acc, l) => acc + l.avgWeight, 0) / lots.length
                 )}
                 kg
               </p>
@@ -157,7 +182,7 @@ export default function Lots() {
             <div className="space-y-1">
               <p className="text-sm text-muted-foreground">Tempo Médio</p>
               <p className="text-2xl font-bold text-accent">
-                {Math.round(mockLots.reduce((acc, l) => acc + l.days, 0) / mockLots.length)}{" "}
+                {Math.round(lots.reduce((acc, l) => acc + l.days, 0) / lots.length)}{" "}
                 dias
               </p>
             </div>
