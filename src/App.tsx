@@ -7,7 +7,10 @@ import { Layout } from "./components/Layout";
 import Dashboard from "./pages/Dashboard";
 import Animals from "./pages/Animals";
 import Lots from "./pages/Lots";
-import ComingSoon from "./pages/ComingSoon";
+import Diets from "./pages/Diets";
+import Financial from "./pages/Financial";
+import Inventory from "./pages/Inventory";
+import Tasks from "./pages/Tasks";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,42 +26,10 @@ const App = () => (
             <Route path="/" element={<Dashboard />} />
             <Route path="/animals" element={<Animals />} />
             <Route path="/lots" element={<Lots />} />
-            <Route
-              path="/diets"
-              element={
-                <ComingSoon
-                  title="Dietas"
-                  description="Gerencie as dietas e ingredientes"
-                />
-              }
-            />
-            <Route
-              path="/financial"
-              element={
-                <ComingSoon
-                  title="Financeiro"
-                  description="Controle de contas a pagar e receber"
-                />
-              }
-            />
-            <Route
-              path="/inventory"
-              element={
-                <ComingSoon
-                  title="Estoque"
-                  description="Controle de insumos e produtos"
-                />
-              }
-            />
-            <Route
-              path="/tasks"
-              element={
-                <ComingSoon
-                  title="Tarefas"
-                  description="Planejamento e acompanhamento de atividades"
-                />
-              }
-            />
+            <Route path="/diets" element={<Diets />} />
+            <Route path="/financial" element={<Financial />} />
+            <Route path="/inventory" element={<Inventory />} />
+            <Route path="/tasks" element={<Tasks />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>

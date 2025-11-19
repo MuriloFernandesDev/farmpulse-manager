@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Search, Filter } from "lucide-react";
+import { AnimalDialog } from "@/components/AnimalDialog";
 
 interface Animal {
   id: string;
@@ -26,8 +27,19 @@ const mockAnimals: Animal[] = [
 
 export default function Animals() {
   const [searchTerm, setSearchTerm] = useState("");
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [animals, setAnimals] = useState<Animal[]>(mockAnimals);
 
-  const filteredAnimals = mockAnimals.filter(
+  const handleAddAnimal = (data: any) => {
+    const newAnimal: Animal = {
+      id: String(animals.length + 1),
+      ...data,
+      status: "ativo" as const,
+    };
+    setAnimals([...animals, newAnimal]);
+  };
+
+  const filteredAnimals = animals.filter(
     (animal) =>
       animal.tag.toLowerCase().includes(searchTerm.toLowerCase()) ||
       animal.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -54,11 +66,17 @@ export default function Animals() {
             Gerencie o cadastro dos animais da fazenda
           </p>
         </div>
-        <Button className="gap-2">
+        <Button className="gap-2" onClick={() => setIsDialogOpen(true)}>
           <Plus className="h-4 w-4" />
           Novo Animal
         </Button>
       </div>
+
+      <AnimalDialog
+        isOpen={isDialogOpen}
+        onOpenChange={setIsDialogOpen}
+        onSubmit={handleAddAnimal}
+      />
 
       <Card>
         <CardHeader>
@@ -126,7 +144,7 @@ export default function Animals() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <p className="text-2xl font-bold">{mockAnimals.length}</p>
+            <p className="text-2xl font-bold">{animals.length}</p>
           </CardContent>
         </Card>
         <Card>
@@ -137,7 +155,7 @@ export default function Animals() {
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold">
-              {Math.round(mockAnimals.reduce((acc, a) => acc + a.weight, 0) / mockAnimals.length)}kg
+              {Math.round(animals.reduce((acc, a) => acc + a.weight, 0) / animals.length)}kg
             </p>
           </CardContent>
         </Card>
@@ -149,7 +167,7 @@ export default function Animals() {
           </CardHeader>
           <CardContent>
             <p className="text-2xl font-bold text-success">
-              {mockAnimals.filter((a) => a.status === "ativo").length}
+              {animals.filter((a) => a.status === "ativo").length}
             </p>
           </CardContent>
         </Card>
